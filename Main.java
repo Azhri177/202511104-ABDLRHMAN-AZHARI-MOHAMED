@@ -1,27 +1,28 @@
-/**
- * Course: Object-Oriented Programming / Java Programming
- * Assignment: 5nd Assignment - Student Information
- * Student Name: ABDULRAHMAN AZHARI MOHAMED
- * Roll Number: 202511104
- * Institution: Kigali Independent University (ULK)
- */
-
-
-
-
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
 
-        Student student1 = new Student(
-            "202511104",
-            "Abdulrahman",
-            20,
-            70,
-            80,
-            60
-        );
+        Scanner input = new Scanner(System.in);
 
-        student1.displayInformation();
+        Car car = new Car();
+
+        System.out.println("=== AI Car Detection System ===");
+
+        System.out.print("Enter vehicle type: ");
+        String type = input.nextLine();
+
+        if (type.equalsIgnoreCase("car")) {
+
+            System.out.println("\nCar Detected!");
+
+            car.getInformation(input);
+            car.displayInformation();
+
+        } else {
+            System.out.println("\nNo Car Detected!");
+        }
+
+        input.close();
     }
 }
